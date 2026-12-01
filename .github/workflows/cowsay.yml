@@ -9,17 +9,31 @@ jobs:
 
     runs-on: ubuntu-latest
     steps:
-      - name: install cowsay package
-        run: sudo apt-get install cowsay -y
-      
-      - name: execute cowsay
-        run: cowsay -f dragon "run for cover, im a dragon..." > dragon.txt
-      
-      - name: text file exist
-        run: grep -i "dragon" dragon.txt
 
-      - name: read file
-        run: cat dragon.txt
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+
+      - name: install cowsay package
+        run: |
+          chmod  +x script.sh
+          ./script.sh
+
+      # - name: add permission
+      #   run: chmod +x script.sh
+
+
+
+      #   run: sudo apt-get install cowsay -y
       
-      - name: list files
-        run: ls -l
+      # - name: execute cowsay
+      #   run: cowsay -f dragon "run for cover, im a dragon..." > dragon.txt
+      
+      # - name: text file exist
+      #   run: grep -i "dragon" dragon.txt
+
+      # - name: read file
+      #   run: cat dragon.txt
+      
+      # - name: list files
+      #   run: ls -l
+        
